@@ -15,6 +15,17 @@ export class IntersectionDetector {
         // Reset all intersection states
         lines.forEach(line => line.isIntersecting = false);
 
+        // First, check for degenerate lines (nodes overlapping)
+        // Mark them as intersecting to prevent "cheating" by bunching nodes together
+        for (const line of lines) {
+            const circleFrom = circles.find(c => c.id === line.from)!;
+            const circleTo = circles.find(c => c.id === line.to)!;
+
+            if (MathUtils.isLineSegmentDegenerate(circleFrom.position, circleTo.position)) {
+                line.isIntersecting = true;
+            }
+        }
+
         // Check each pair of lines for intersections
         for (let i = 0; i < lines.length; i++) {
             for (let j = i + 1; j < lines.length; j++) {

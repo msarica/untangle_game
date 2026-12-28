@@ -38,6 +38,14 @@ export class MathUtils {
     }
 
     /**
+     * Check if a line segment is degenerate (too short to be valid)
+     * This happens when the two endpoints are at the same or nearly the same position
+     */
+    static isLineSegmentDegenerate(p1: Point, p2: Point, minLength: number = 5): boolean {
+        return this.distance(p1, p2) < minLength;
+    }
+
+    /**
      * Generate random position within bounds
      */
     static randomPosition(maxX: number, maxY: number, margin: number = 50): Point {
